@@ -24,7 +24,7 @@ from itertools import product
 import numpy as np
 import pandas as pd
 
-from provsyc.prompts import Prompt
+from hearsay.prompts import Prompt
 
 GENERATORS = ("swap_names", "swap_position", "order")
 _SHORT = {"swap_names": "names", "swap_position": "position", "order": "order"}

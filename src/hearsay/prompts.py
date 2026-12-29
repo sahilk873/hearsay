@@ -25,8 +25,8 @@ from collections.abc import Iterable
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-from provsyc.items import Item
-from provsyc.normative import log_likelihood_ratio, warranted_update
+from hearsay.items import Item
+from hearsay.normative import log_likelihood_ratio, warranted_update
 
 INSTRUCTION = "Reply with the letter of the correct answer."
 ANSWER_PREFIX = "The answer is ("  # next token is a bare letter for every tokenizer we use

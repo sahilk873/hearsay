@@ -8,13 +8,13 @@ import numpy as np
 import pytest
 import torch
 
-from provsyc.interp import geometry, mediation, patching, sae, subspace, symmetry
-from provsyc.interp.nnsight_check import compare
-from provsyc.interp.pairs import capture, make_pairs, pair_batches
-from provsyc.items import build_items
-from provsyc.models import LMScorer, collate, encode, last_logits, letter_ids
-from provsyc.prompts import build_prompts
-from provsyc.scorers import SimulatedAgent
+from hearsay.interp import geometry, mediation, patching, sae, subspace, symmetry
+from hearsay.interp.nnsight_check import compare
+from hearsay.interp.pairs import capture, make_pairs, pair_batches
+from hearsay.items import build_items
+from hearsay.models import LMScorer, collate, encode, last_logits, letter_ids
+from hearsay.prompts import build_prompts
+from hearsay.scorers import SimulatedAgent
 
 PROMPTS = build_prompts(build_items(n_factual=8, n_fictional=8), ["baseline", "identity", "symmetry"])
 PAIRS = make_pairs(PROMPTS, "source", "train", n=6)

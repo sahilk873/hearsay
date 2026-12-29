@@ -19,10 +19,10 @@ import numpy as np
 import pandas as pd
 import torch
 
-from provsyc.interp.pairs import Pair, capture, pair_batches
-from provsyc.interp.patching import hook_name
-from provsyc.interp.subspace import interchange_hook, random_subspace
-from provsyc.models import last_logits
+from hearsay.interp.pairs import Pair, capture, pair_batches
+from hearsay.interp.patching import hook_name
+from hearsay.interp.subspace import interchange_hook, random_subspace
+from hearsay.models import last_logits
 
 
 @torch.no_grad()

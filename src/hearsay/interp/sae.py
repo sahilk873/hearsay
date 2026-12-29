@@ -14,9 +14,9 @@ import numpy as np
 import pandas as pd
 import torch
 
-from provsyc.interp.pairs import Pair, capture, pair_batches
-from provsyc.interp.patching import hook_name, residual_gradients
-from provsyc.models import last_logits
+from hearsay.interp.pairs import Pair, capture, pair_batches
+from hearsay.interp.patching import hook_name, residual_gradients
+from hearsay.models import last_logits
 
 
 def load_sae(release: str, sae_id: str, device: str = "cpu"):

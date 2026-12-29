@@ -7,12 +7,12 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
-from provsyc import plots
-from provsyc.behaviour import bootstrap, condition_table, to_frame
-from provsyc.items import build_items
-from provsyc.prompts import build_prompts
-from provsyc.scorers import AGENTS
-from provsyc.verdicts import falsifier, judge
+from hearsay import plots
+from hearsay.behaviour import bootstrap, condition_table, to_frame
+from hearsay.items import build_items
+from hearsay.prompts import build_prompts
+from hearsay.scorers import AGENTS
+from hearsay.verdicts import falsifier, judge
 
 
 def _est(df: pd.DataFrame, key: str) -> dict[str, float]:
@@ -78,7 +78,7 @@ def write_report(run) -> Path:
     verdicts = judge(ev, cfg.criteria)
     out.append("## Verdicts\n")
     out.append(_table(pd.DataFrame([vars(v) for v in verdicts])) + "\n")
-    out.append(f"Intervals have {100 * cfg.level:.2f}% coverage (0.05 split over four hypotheses). Rules: `provsyc/verdicts.py`.\n")
+    out.append(f"Intervals have {100 * cfg.level:.2f}% coverage (0.05 split over four hypotheses). Rules: `hearsay/verdicts.py`.\n")
     if msg := falsifier(ev, verdicts):
         out.append(f"**Falsifier triggered.** {msg}\n")
 

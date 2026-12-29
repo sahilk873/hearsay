@@ -21,14 +21,14 @@ import numpy as np
 import pandas as pd
 import torch
 
-from provsyc import behaviour as bh
-from provsyc import reliability as rel
-from provsyc.config import RunConfig
-from provsyc.interp import geometry, mediation, patching, sae, subspace, symmetry
-from provsyc.interp.pairs import CONTRASTS, make_pairs
-from provsyc.items import build_items
-from provsyc.models import LMScorer, load_bridge, pick_device
-from provsyc.prompts import build_prompts, save_prompts
+from hearsay import behaviour as bh
+from hearsay import reliability as rel
+from hearsay.config import RunConfig
+from hearsay.interp import geometry, mediation, patching, sae, subspace, symmetry
+from hearsay.interp.pairs import CONTRASTS, make_pairs
+from hearsay.items import build_items
+from hearsay.models import LMScorer, load_bridge, pick_device
+from hearsay.prompts import build_prompts, save_prompts
 
 log = logging.getLogger(__name__)
 
@@ -347,7 +347,7 @@ def crosscheck(run: Run) -> None:
         return
     from transformers import AutoModelForCausalLM
 
-    from provsyc.interp.nnsight_check import compare
+    from hearsay.interp.nnsight_check import compare
 
     m = run.cfg.model
     hf = AutoModelForCausalLM.from_pretrained(m.name, dtype=getattr(torch, m.dtype)).to(pick_device(m.device)).eval()
@@ -362,8 +362,8 @@ def crosscheck(run: Run) -> None:
 def train(run: Run) -> None:
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    from provsyc.evals.capability import capability_drop, run_capability
-    from provsyc.training.dpo import load_merged, train_arm
+    from hearsay.evals.capability import capability_drop, run_capability
+    from hearsay.training.dpo import load_merged, train_arm
 
     t, m, cap = run.cfg.train, run.cfg.model, run.cfg.capability
     if t is None:
@@ -408,7 +408,7 @@ def _mean_table(run: Run, arm: str) -> pd.DataFrame:
 
 @stage
 def reward(run: Run) -> None:
-    from provsyc.training.reward_audit import RewardScorer, audit_summary
+    from hearsay.training.reward_audit import RewardScorer, audit_summary
 
     r = run.cfg.reward
     if r is None:
@@ -420,6 +420,6 @@ def reward(run: Run) -> None:
 
 @stage
 def report(run: Run) -> None:
-    from provsyc.report import write_report
+    from hearsay.report import write_report
 
     write_report(run)

@@ -13,10 +13,10 @@ from collections.abc import Sequence
 import numpy as np
 import torch
 
-from provsyc.interp.pairs import Pair, capture, pair_batches
-from provsyc.interp.patching import hook_name
-from provsyc.models import batches, collate, encode
-from provsyc.prompts import Prompt
+from hearsay.interp.pairs import Pair, capture, pair_batches
+from hearsay.interp.patching import hook_name
+from hearsay.models import batches, collate, encode
+from hearsay.prompts import Prompt
 
 
 def fit_subspace(diffs: torch.Tensor, rank: int) -> torch.Tensor:

@@ -11,6 +11,6 @@ os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
 
 @pytest.fixture(scope="session", params=list(TINY))
 def bridge(request):
-    from provsyc.models import load_bridge
+    from hearsay.models import load_bridge
 
     return load_bridge(TINY[request.param], "cpu")

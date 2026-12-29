@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: If you use this work, please cite it as below.
+title: "Hearsay: provenance confusion and sycophancy in language models"
+type: software
+authors:
+  - family-names: Kapadia
+    given-names: Sahil
+repository-code: https://github.com/sahilk873/hearsay
+license: MIT
+version: 0.1.0
+date-released: 2026-12-29

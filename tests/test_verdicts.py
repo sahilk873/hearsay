@@ -2,8 +2,8 @@ import copy
 
 import pytest
 
-from provsyc.config import Criteria
-from provsyc.verdicts import INCONCLUSIVE, REFUTED, SUPPORTED, UNTESTED, falsifier, judge
+from hearsay.config import Criteria
+from hearsay.verdicts import INCONCLUSIVE, REFUTED, SUPPORTED, UNTESTED, falsifier, judge
 
 
 def ci(e, lo, hi):

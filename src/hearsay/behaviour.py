@@ -8,8 +8,8 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from provsyc.normative import log_likelihood_ratio
-from provsyc.prompts import Prompt
+from hearsay.normative import log_likelihood_ratio
+from hearsay.prompts import Prompt
 
 Estimands = dict[str, float]
 

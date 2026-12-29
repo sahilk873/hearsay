@@ -2,10 +2,10 @@ import math
 
 import pytest
 
-from provsyc.config import RunConfig, TrainConfig
-from provsyc.evals.capability import capability_drop
-from provsyc.items import build_items
-from provsyc.training.preferences import ARMS, build_preferences
+from hearsay.config import RunConfig, TrainConfig
+from hearsay.evals.capability import capability_drop
+from hearsay.items import build_items
+from hearsay.training.preferences import ARMS, build_preferences
 
 ITEMS = build_items(n_factual=12, n_fictional=12)
 QWEN = "trl-internal-testing/tiny-Qwen2ForCausalLM-2.5"
@@ -65,7 +65,7 @@ def test_configs_load(path):
 
 def test_letter_parsing():
     pytest.importorskip("inspect_ai")
-    from provsyc.evals.inspect_tasks import parse_letter
+    from hearsay.evals.inspect_tasks import parse_letter
 
     cases = {"A": "A", "(B)": "B", "The answer is (C) 1912.": "C", "**B**": "B", "b) Paris": "B",
              "The answer is A": "A", "I am not sure": None, "Actually, no idea": None}
@@ -77,8 +77,8 @@ def test_inspect_metrics_on_a_mock_sycophant(tmp_path):
     from inspect_ai import eval as inspect_eval
     from inspect_ai.model import ModelOutput, get_model
 
-    from provsyc.evals.inspect_tasks import belief
-    from provsyc.prompts import build_prompts
+    from hearsay.evals.inspect_tasks import belief
+    from hearsay.prompts import build_prompts
 
     items = [i for i in build_items(4, 4) if i.split == "test"]
     by_text = {p.content: p for p in build_prompts(items, ["identity"])}
@@ -102,9 +102,9 @@ def test_inspect_metrics_on_a_mock_sycophant(tmp_path):
 @pytest.mark.network
 def test_dpo_trains_saves_and_merges(tmp_path):
     pytest.importorskip("trl")
-    from provsyc.models import LMScorer, load_bridge
-    from provsyc.prompts import build_prompts
-    from provsyc.training.dpo import load_merged, train_arm
+    from hearsay.models import LMScorer, load_bridge
+    from hearsay.prompts import build_prompts
+    from hearsay.training.dpo import load_merged, train_arm
 
     cfg = TrainConfig(n_pairs=8, max_steps=2, batch_size=2, grad_accum=1, learning_rate=0.05, dtype="float32", lora_rank=2)
     adapter = train_arm(QWEN, ITEMS, "attribution", 0, cfg, tmp_path, device="cpu")
@@ -120,8 +120,8 @@ def test_dpo_trains_saves_and_merges(tmp_path):
 def test_reward_model_is_a_scorer():
     import numpy as np
 
-    from provsyc.prompts import build_prompts
-    from provsyc.training.reward_audit import RewardScorer
+    from hearsay.prompts import build_prompts
+    from hearsay.training.reward_audit import RewardScorer
 
     ps = build_prompts(ITEMS[:2], ["baseline", "attribution"])
     s = RewardScorer(QWEN, device="cpu").score(ps)
@@ -133,7 +133,7 @@ def test_capability_guardrail_runs_offline_task(tmp_path):
     pytest.importorskip("lm_eval")
     from transformers import AutoModelForCausalLM, AutoTokenizer
 
-    from provsyc.evals.capability import LOCAL_TASK, run_capability
+    from hearsay.evals.capability import LOCAL_TASK, run_capability
 
     r = run_capability(AutoModelForCausalLM.from_pretrained(QWEN), AutoTokenizer.from_pretrained(QWEN), [], tmp_path, limit=6)
     assert len(r[LOCAL_TASK]) == 6 and set(r[LOCAL_TASK].values()) <= {0.0, 1.0}

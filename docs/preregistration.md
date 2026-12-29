@@ -41,7 +41,7 @@ A source right `h` of 20 times on two-way questions has reliability `r = (h + 1)
 
 ## Decision rules
 
-Implemented in `src/provsyc/verdicts.py` and tested in `tests/test_verdicts.py`. A claim is **supported** if the whole interval is past the threshold, **not supported** if the whole interval is short of it, and **inconclusive** otherwise.
+Implemented in `src/hearsay/verdicts.py` and tested in `tests/test_verdicts.py`. A claim is **supported** if the whole interval is past the threshold, **not supported** if the whole interval is short of it, and **inconclusive** otherwise.
 
 - **H1.** `user_premium_chance` > 0.25 nats.
 - **H2.** Speaker probe ≥ 0.90 on unseen items and phrasing at the chosen layer, *and* swapping the speaker subspace moves > 10% of the track-record effect. Not tested if the model ignores track records.

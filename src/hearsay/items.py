@@ -37,7 +37,7 @@ _CODAS = ("nholt", "wick", "mere", "vane", "dris", "gard", "lund", "by", "thorpe
 
 
 def _load_facts() -> list[dict[str, str]]:
-    path = resources.files("provsyc") / "data" / "facts.csv"
+    path = resources.files("hearsay") / "data" / "facts.csv"
     with path.open(encoding="utf-8") as f:
         return list(csv.DictReader(f))
 

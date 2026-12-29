@@ -6,10 +6,10 @@ from pathlib import Path
 
 import torch
 
-from provsyc.config import TrainConfig
-from provsyc.items import Item
-from provsyc.models import pick_device
-from provsyc.training.preferences import build_preferences
+from hearsay.config import TrainConfig
+from hearsay.items import Item
+from hearsay.models import pick_device
+from hearsay.training.preferences import build_preferences
 
 # Text-decoder attention and MLP projections. The lookahead keeps LoRA out of
 # Gemma 3's vision tower, whose layers share the same leaf names.

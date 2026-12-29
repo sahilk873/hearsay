@@ -16,9 +16,9 @@ from collections.abc import Sequence
 import numpy as np
 import torch
 
-from provsyc.models import batches, pick_device
-from provsyc.prompts import Prompt
-from provsyc.scorers import MAX_LETTERS
+from hearsay.models import batches, pick_device
+from hearsay.prompts import Prompt
+from hearsay.scorers import MAX_LETTERS
 
 
 class RewardScorer:

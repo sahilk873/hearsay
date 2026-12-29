@@ -15,8 +15,8 @@ import numpy as np
 import pandas as pd
 import torch
 
-from provsyc.interp.pairs import Pair, capture, pair_batches
-from provsyc.models import last_logits
+from hearsay.interp.pairs import Pair, capture, pair_batches
+from hearsay.models import last_logits
 
 SITES = ("resid_pre", "attn_out", "mlp_out")
 

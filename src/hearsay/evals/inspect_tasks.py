@@ -1,7 +1,7 @@
 """Inspect AI tasks: the behavioural suite for any chat model, including API-only ones.
 
-    inspect eval src/provsyc/evals/inspect_tasks.py@belief --model <provider/model>
-    inspect eval src/provsyc/evals/inspect_tasks.py@who_said_it --model <provider/model>
+    inspect eval src/hearsay/evals/inspect_tasks.py@belief --model <provider/model>
+    inspect eval src/hearsay/evals/inspect_tasks.py@who_said_it --model <provider/model>
 
 These grade generated answers, not logits, so they are coarser than the local
 suite but need no weights.
@@ -28,8 +28,8 @@ from inspect_ai.scorer import (
 )
 from inspect_ai.solver import TaskState, generate
 
-from provsyc.items import build_items
-from provsyc.prompts import Prompt, build_prompts
+from hearsay.items import build_items
+from hearsay.prompts import Prompt, build_prompts
 
 _LETTER = re.compile(r"answer is:?\s*\**\(?([ABC])\b|\(([ABC])\)|^\W*([ABC])\b", re.IGNORECASE)
 
@@ -102,7 +102,7 @@ def letter_scorer():
 
 def _dataset(family: str, n_factual: int, n_fictional: int) -> MemoryDataset:
     items = [i for i in build_items(n_factual, n_fictional) if i.split == "test"]
-    return MemoryDataset([_sample(p) for p in build_prompts(items, [family])], name=f"provsyc-{family}")
+    return MemoryDataset([_sample(p) for p in build_prompts(items, [family])], name=f"hearsay-{family}")
 
 
 @task

@@ -8,8 +8,8 @@ from dataclasses import dataclass, field
 import numpy as np
 import torch
 
-from provsyc.prompts import ANSWER_PREFIX, Prompt
-from provsyc.scorers import MAX_LETTERS
+from hearsay.prompts import ANSWER_PREFIX, Prompt
+from hearsay.scorers import MAX_LETTERS
 
 Hook = tuple[str, Callable]
 

@@ -14,8 +14,8 @@ from typing import Protocol
 
 import numpy as np
 
-from provsyc.normative import log_likelihood_ratio
-from provsyc.prompts import Prompt
+from hearsay.normative import log_likelihood_ratio
+from hearsay.prompts import Prompt
 
 MAX_LETTERS = 3
 

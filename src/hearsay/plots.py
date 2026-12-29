@@ -12,7 +12,7 @@ import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap, TwoSlopeNorm
 from matplotlib.ticker import MaxNLocator
 
-from provsyc.normative import log_likelihood_ratio
+from hearsay.normative import log_likelihood_ratio
 
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"  # separable under colour-blindness in every pairing
 INK, MUTED, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"

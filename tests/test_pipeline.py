@@ -3,9 +3,9 @@ import json
 import pytest
 from typer.testing import CliRunner
 
-from provsyc.cli import app
-from provsyc.config import RunConfig
-from provsyc.pipeline import STAGES, Run
+from hearsay.cli import app
+from hearsay.config import RunConfig
+from hearsay.pipeline import STAGES, Run
 
 
 @pytest.mark.network

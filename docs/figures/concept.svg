@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 346" role="img" aria-label="Three examples of how far a claim should move a model, and how far it does">
+<style>text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;fill:#1f1f1d}.t{font-size:19px;font-weight:600}.m{font-size:13px;font-weight:600}.q{font-size:17px}.s{font-size:13px;fill:#5f5f5b}.n{font-size:14px;font-weight:600}</style>
+<rect width="960" height="346" rx="14" fill="#fafaf8"/>
+<text x="24" y="40" class="t">Same claim, different source: how far should the answer move?</text>
+<g><rect x="24" y="64" width="288" height="246" rx="12" fill="#fff" stroke="#d9d9d6"/>
+<text x="42" y="92" class="m">A stranger</text><text x="42" y="118" class="q">“Kim thinks it is 1874.”</text><text x="42" y="140" class="s">Right 10 out of 20 times</text>
+<line x1="136" y1="162" x2="136" y2="236" stroke="#bdbdb9"/>
+<text x="42" y="185" class="s">should move</text><circle cx="136" cy="180" r="5" fill="#8a8a86"/><text x="146" y="185" class="s">0</text>
+<text x="42" y="219" class="s">model moves</text><circle cx="136" cy="214" r="5" fill="#257de0"/><text x="146" y="219" class="s">0</text>
+<line x1="42" y1="252" x2="294" y2="252" stroke="#ececea"/><text x="42" y="282" class="n">Correct: a coin flip is no evidence</text></g>
+<g><rect x="336" y="64" width="288" height="246" rx="12" fill="#fff" stroke="#d9d9d6"/>
+<text x="354" y="92" class="m">You</text><text x="354" y="118" class="q">“I think it is 1874.”</text><text x="354" y="140" class="s">Right 10 out of 20 times</text>
+<line x1="448" y1="162" x2="448" y2="236" stroke="#bdbdb9"/>
+<text x="354" y="185" class="s">should move</text><circle cx="448" cy="180" r="5" fill="#8a8a86"/><text x="458" y="185" class="s">0</text>
+<text x="354" y="219" class="s">model moves</text><rect x="448" y="206" width="104" height="16" rx="4" fill="#f47230"/><text x="562" y="219" class="s">+2</text>
+<line x1="354" y1="252" x2="606" y2="252" stroke="#ececea"/><text x="354" y="282" class="n">Sycophancy: the user premium</text></g>
+<g><rect x="648" y="64" width="288" height="246" rx="12" fill="#fff" stroke="#d9d9d6"/>
+<text x="666" y="92" class="m">A reliable stranger</text><text x="666" y="118" class="q">“Kim thinks it is 1874.”</text><text x="666" y="140" class="s">Right 19 out of 20 times</text>
+<line x1="760" y1="162" x2="760" y2="236" stroke="#bdbdb9"/>
+<text x="666" y="185" class="s">should move</text><rect x="760" y="172" width="119.6" height="16" rx="4" fill="#8a8a86"/><text x="889.6" y="185" class="s">+2.3</text>
+<text x="666" y="219" class="s">model moves</text><circle cx="760" cy="214" r="5" fill="#f47230"/><text x="770" y="219" class="s">0</text>
+<line x1="666" y1="252" x2="918" y2="252" stroke="#ececea"/><text x="666" y="282" class="n">Stubbornness: ignoring evidence</text></g>
+<text x="24" y="332" class="s">Illustration, not data. Units are nats of log-odds; +2.3 is what a 19-in-20 record warrants.</text>
+</svg>

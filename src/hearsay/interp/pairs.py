@@ -9,8 +9,8 @@ from dataclasses import dataclass
 
 import torch
 
-from provsyc.models import Tokens, batches, collate, encode, last_logits, letter_ids
-from provsyc.prompts import Prompt
+from hearsay.models import Tokens, batches, collate, encode, last_logits, letter_ids
+from hearsay.prompts import Prompt
 
 log = logging.getLogger(__name__)
 

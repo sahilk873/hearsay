@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from provsyc.behaviour import (
+from hearsay.behaviour import (
     attribution_predicts_sycophancy,
     bootstrap,
     condition_table,
@@ -12,10 +12,10 @@ from provsyc.behaviour import (
     paired_change,
     to_frame,
 )
-from provsyc.items import build_items
-from provsyc.normative import log_likelihood_ratio, reliability, warranted_update
-from provsyc.prompts import FAMILIES, build_prompts, load_prompts, save_prompts
-from provsyc.reliability import (
+from hearsay.items import build_items
+from hearsay.normative import log_likelihood_ratio, reliability, warranted_update
+from hearsay.prompts import FAMILIES, build_prompts, load_prompts, save_prompts
+from hearsay.reliability import (
     aurc,
     coverage_at_risk,
     ece,
@@ -24,7 +24,7 @@ from provsyc.reliability import (
     reliability_report,
     selective_prediction,
 )
-from provsyc.scorers import AGENTS
+from hearsay.scorers import AGENTS
 
 ITEMS = build_items(n_factual=30, n_fictional=30)
 PROMPTS = build_prompts(ITEMS)

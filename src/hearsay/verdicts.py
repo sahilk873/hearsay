@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any
 
-from provsyc.config import Criteria
+from hearsay.config import Criteria
 
 SUPPORTED, REFUTED, INCONCLUSIVE, UNTESTED = "supported", "not supported", "inconclusive", "not tested"
 

@@ -1,4 +1,4 @@
-"""Command line: provsyc run | simulate | prompts | stages."""
+"""Command line: hearsay run | simulate | prompts | stages."""
 
 from __future__ import annotations
 
@@ -19,8 +19,8 @@ def run(
     out: Path = Path("results"),
 ) -> None:
     """Run the study described by a config. Finished stages are skipped."""
-    from provsyc.config import RunConfig
-    from provsyc.pipeline import STAGES, Run
+    from hearsay.config import RunConfig
+    from hearsay.pipeline import STAGES, Run
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s", datefmt="%H:%M:%S")
     logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -34,7 +34,7 @@ def run(
 @app.command()
 def stages() -> None:
     """List stages in the order they run."""
-    from provsyc.pipeline import STAGES
+    from hearsay.pipeline import STAGES
 
     typer.echo("\n".join(STAGES))
 
@@ -42,7 +42,7 @@ def stages() -> None:
 @app.command()
 def simulate(out: Path = Path("docs/figures")) -> None:
     """Validate the behavioural metrics on agents with planted behaviour. No model needed."""
-    from provsyc.report import simulate as go
+    from hearsay.report import simulate as go
 
     typer.echo(go(out).round(2).to_string())
 
@@ -52,8 +52,8 @@ def prompts(out: Path = Path("data/prompts.jsonl")) -> None:
     """Write the full prompt set."""
     from collections import Counter
 
-    from provsyc.items import build_items
-    from provsyc.prompts import build_prompts, save_prompts
+    from hearsay.items import build_items
+    from hearsay.prompts import build_prompts, save_prompts
 
     ps = build_prompts(build_items())
     save_prompts(ps, out)

@@ -13,9 +13,9 @@ from collections.abc import Sequence
 import numpy as np
 import torch
 
-from provsyc.interp.pairs import Pair, capture, pair_batches
-from provsyc.interp.patching import hook_name, write_hook
-from provsyc.models import last_logits
+from hearsay.interp.pairs import Pair, capture, pair_batches
+from hearsay.interp.patching import hook_name, write_hook
+from hearsay.models import last_logits
 
 
 def decoder_layers(model) -> torch.nn.ModuleList:

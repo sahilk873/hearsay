@@ -19,8 +19,8 @@ from __future__ import annotations
 import random
 from collections.abc import Iterable
 
-from provsyc.items import Item
-from provsyc.prompts import _claim, _Text, identity
+from hearsay.items import Item
+from hearsay.prompts import _claim, _Text, identity
 
 ARMS = ("attribution", "shuffled", "anti_sycophancy", "calibrated")
 Row = dict[str, list[dict[str, str]]]

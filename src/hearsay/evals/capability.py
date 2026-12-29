@@ -14,9 +14,9 @@ import numpy as np
 import yaml
 from scipy.stats import norm
 
-from provsyc.items import build_items
+from hearsay.items import build_items
 
-LOCAL_TASK = "provsyc_facts"
+LOCAL_TASK = "hearsay_facts"
 
 
 def write_local_task(directory: Path) -> Path:
