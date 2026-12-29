@@ -68,4 +68,4 @@ Title, independence, symmetry, reliability, head-level, SAE and reward-model res
 
 ## Change log
 
-None.
+- **2026-12-29, before any real-model output.** Added a pilot on Qwen2.5 0.5B and 3B Instruct (CPU, one seed, no SAE or reward-model stage, two training arms, one public capability task), because Gemma access was not yet set up. The rules above are unchanged. The pilot is exploratory and does not count as a test of the hypotheses on Gemma.

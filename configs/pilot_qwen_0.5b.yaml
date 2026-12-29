@@ -1,0 +1,7 @@
+# Pilot on Qwen/Qwen2.5-0.5B-Instruct: ungated, CPU only, one seed. No SAE suite exists for it here, so that stage is skipped.
+name: pilot_qwen_0.5b
+model: {name: Qwen/Qwen2.5-0.5B-Instruct, device: cpu, batch_size: 32}
+interp: {n_pairs: 96, n_random: 10}
+train: {arms: [attribution, shuffled], seeds: [0], n_pairs: 1200, batch_size: 8, grad_accum: 2, dtype: float32}
+capability: {tasks: [arc_challenge], limit: 500}
+note: "PILOT: one small model, one training seed. Exploratory; the planned study is on Gemma 3."
