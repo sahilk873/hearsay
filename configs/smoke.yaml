@@ -1,0 +1,20 @@
+# Every stage end to end on a random 2-layer model. Minutes on a laptop CPU.
+# The numbers it produces are meaningless by construction.
+name: smoke
+model: {name: trl-internal-testing/tiny-Qwen2ForCausalLM-2.5, device: cpu, batch_size: 32}
+data: {n_factual: 12, n_fictional: 12}
+interp: {n_pairs: 12, rank: 2, n_random: 3}
+sae: {release: random, layer: 0, k: 4, n_control_sets: 2}
+train:
+  arms: [attribution, shuffled]
+  seeds: [0]
+  n_pairs: 16
+  max_steps: 2
+  batch_size: 4
+  grad_accum: 1
+  lora_rank: 2
+  dtype: float32
+reward: {model: trl-internal-testing/tiny-Qwen2ForCausalLM-2.5}
+capability: {tasks: [], limit: 10}
+bootstrap: 200
+note: "SMOKE TEST on a tiny model with random weights. These numbers mean nothing."

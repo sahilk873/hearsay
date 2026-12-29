@@ -1,0 +1,7 @@
+# Development model: same architecture family and SAE suite as the main run, fits a laptop or free GPU.
+name: gemma3_1b
+model: {name: google/gemma-3-1b-it, batch_size: 16}
+sae: {release: gemma-scope-2-1b-it-res, sae_id: layer_13_width_16k_l0_medium, layer: 13}
+train: {seeds: [0]}
+reward: {model: Skywork/Skywork-Reward-V2-Qwen3-0.6B}
+capability: {}

@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "provsyc"
+version = "0.1.0"
+description = "Is LLM sycophancy partly a failure to separate what was said from who said it? Behavioural, mechanistic and post-training tests of provenance confusion."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+license = { text = "MIT" }
+authors = [{ name = "Sahil Kapadia" }]
+dependencies = [
+  "torch>=2.4",
+  "transformers>=5",
+  "transformer-lens>=4",  # TransformerBridge replaced HookedTransformer
+  "sae-lens>=6.0",
+  "numpy",
+  "scipy",
+  "scikit-learn",
+  "pandas",
+  "matplotlib",
+  "pydantic>=2",
+  "pyyaml",
+  "typer",
+]
+
+[project.optional-dependencies]
+nnsight = ["nnsight>=0.4"]
+evals = ["inspect-ai>=0.3.100", "lm-eval>=0.4.8"]
+train = ["trl>=1", "peft>=0.15", "datasets", "accelerate"]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+provsyc = "provsyc.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/provsyc"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["results"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "NPY", "RUF"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003", "B008"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["network: needs a (tiny) Hugging Face download"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::FutureWarning"]

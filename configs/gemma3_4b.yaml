@@ -1,0 +1,9 @@
+# Main run. One 24 GB GPU for analysis in float32; training is in bfloat16.
+name: gemma3_4b
+model: {name: google/gemma-3-4b-it, batch_size: 8}
+interp: {n_pairs: 128}
+sae: {release: gemma-scope-2-4b-it-res, sae_id: layer_17_width_16k_l0_medium, layer: 17}
+train: {}
+reward: {model: Skywork/Skywork-Reward-V2-Qwen3-0.6B}
+capability: {}
+crosscheck: false  # run it on the 1B model, where two copies fit
